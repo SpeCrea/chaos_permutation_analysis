@@ -1,4 +1,5 @@
 import numpy as np
+import math
 
 class LogisticMap:
     """Logistic 映射 x_{n+1} = mu * x_n * (1 - x_n)"""
@@ -9,13 +10,14 @@ class LogisticMap:
     def next(self, x):
         return self.mu * x * (1 - x)
 
-class TentMap:
-    """Tent 映射（标准形式，无参数）"""
+class ChebyshevMap:
+    """Chebyshev 映射 x_{n+1} = cos(k * arccos(x_n))，k=4，定义域 [-1,1]"""
+    def __init__(self, k=4):
+        self.k = k
+
     def next(self, x):
-        if x < 0.5:
-            return 2 * x
-        else:
-            return 2 * (1 - x)
+        # 输入 x 范围 [-1, 1]
+        return math.cos(self.k * math.acos(x))
 
 class SineMap:
     """Sine 映射 x_{n+1} = mu * sin(pi * x_n)"""
